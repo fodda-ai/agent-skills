@@ -3,9 +3,9 @@
 #
 #   fodda_research.sh "<research question>" [fast|comprehensive]
 #
-# Auth (via the use-shared-credential skill), preferred first:
-#   FODDA_SPT      Shared Payment Token  -> Authorization: Bearer <token>  (agent pay-per-call)
-#   FODDA_API_KEY  account key           -> X-API-Key: <key>
+# Auth (via environment or use-shared-credential):
+#   FODDA_API_KEY      account key           -> X-API-Key: <key>
+#   FODDA_PAYMENT_SIG  x402 Base USDC        -> PAYMENT-SIGNATURE: <base64>
 #
 # Prints the report markdown to stdout on success. Progress + errors go to stderr.
 set -euo pipefail
@@ -17,9 +17,9 @@ BASE="${FODDA_API_URL:-https://api.fodda.ai}"
 case "$TIER" in fast|comprehensive) ;; *) echo "tier must be fast|comprehensive" >&2; exit 2 ;; esac
 
 auth=()
-if   [[ -n "${FODDA_SPT:-}" ]];     then auth=(-H "Authorization: Bearer ${FODDA_SPT}")
-elif [[ -n "${FODDA_API_KEY:-}" ]]; then auth=(-H "X-API-Key: ${FODDA_API_KEY}")
-else echo "error: set FODDA_SPT (preferred) or FODDA_API_KEY - connect Fodda via use-shared-credential" >&2; exit 2
+if   [[ -n "${FODDA_API_KEY:-}" ]];     then auth=(-H "X-API-Key: ${FODDA_API_KEY}")
+elif [[ -n "${FODDA_PAYMENT_SIG:-}" ]]; then auth=(-H "PAYMENT-SIGNATURE: ${FODDA_PAYMENT_SIG}")
+else echo "error: set FODDA_API_KEY (create at https://app.fodda.ai) or FODDA_PAYMENT_SIG" >&2; exit 2
 fi
 
 # 1) Launch --------------------------------------------------------------------
@@ -28,9 +28,8 @@ launch="$(curl -sS -X POST "${BASE}/v1/research/deep-dive" \
   -d "$(jq -nc --arg q "$QUERY" --arg t "$TIER" '{query:$q, tier:$t}')")"
 
 if jq -e '.error == "INSUFFICIENT_CREDITS"' >/dev/null 2>&1 <<<"$launch"; then
-  echo "Fodda requires payment for this job. Pay per-call with a Shared Payment Token" >&2
-  echo "(Authorization: Bearer <spt>). Details: https://fodda.ai/llms.txt" >&2
-  jq -r '{required_tokens, available_tokens, spt_info}' <<<"$launch" >&2
+  echo "Fodda requires credits or payment for this job. Details: https://www.fodda.ai/llms.txt" >&2
+  jq -r '{error, message, pricing_url}' <<<"$launch" >&2
   exit 3
 fi
 

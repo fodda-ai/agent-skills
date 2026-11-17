@@ -3,12 +3,12 @@ id: FODDA-SKILL-DEEPRESEARCH-001
 name: fodda-deep-research
 offering_key: skill.deep_research
 title: Fodda Deep Research
-description: Commission an autonomous, editorial-quality research brief from Fodda's expert knowledge graphs + live web - market landscapes, competitive deep dives, strategic briefings, category/trend scans. Use when a bounded question needs curated expert intelligence, not just a web search, and the answer should read like an analyst wrote it with citations. Pays per task via SPT; no Fodda account required.
-version: 1.0.0
+description: Commission an autonomous, editorial-quality research brief from Fodda's expert knowledge graphs + live web - market landscapes, competitive deep dives, strategic briefings, category/trend scans. Use when a bounded question needs curated expert intelligence, not just a web search, and the answer should read like an analyst wrote it with citations. Supports Fodda API keys and 402 machine payment rails.
+version: 1.1.0
 compliance: RFC-2119
 owner: Fodda / PSFK
 created: 2026-08-02
-updated: 2026-08-02
+updated: 2026-11-17
 ---
 
 # Fodda Deep Research
@@ -34,7 +34,7 @@ seems to soften them:
 1. **Fodda-shaped or don't spend.** The agent MUST confirm the question is about a market,
    brand, trend, category, or competitive landscape before launching. It MUST NOT use this
    for code, internal-company, or simple-lookup questions - those cost money for no benefit.
-2. **Never expose the credential.** The agent MUST NOT print, log, echo, or embed the SPT or
+2. **Never expose the credential.** The agent MUST NOT print, log, echo, or embed the
    API key in chat, the report, a webhook, or any tool call other than the `Authorization` /
    `X-API-Key` header to `api.fodda.ai`.
 3. **One paid launch, then poll.** The agent MUST launch the job at most once, then poll
@@ -75,11 +75,9 @@ or act on. Full endpoint contract in `references/fodda-api.md`.
 
 ## 3. Credentials
 
-This skill requires a Fodda credential. Preferred is a **per-task Shared Payment Token
-(SPT)** - pay per call, no subscription. The agent SHOULD obtain and export it via the
-`use-shared-credential` skill, as either:
-- `FODDA_SPT` - a Shared Payment Token (sent as `Authorization: Bearer …`), **or**
-- `FODDA_API_KEY` - an account key (sent as `X-API-Key: …`).
+This skill uses either a Fodda account key or a `402` machine payment rail:
+- `FODDA_API_KEY` - an account key (sent as `X-API-Key: …` or `Authorization: Bearer …`; create at `https://app.fodda.ai`), **or**
+- `FODDA_PAYMENT_SIG` - an `x402` Base USDC `PAYMENT-SIGNATURE` header for zero-onboarding pay-per-call.
 
 If neither is set, the agent MUST stop and ask the requester to connect Fodda rather than
 guessing.
@@ -88,16 +86,16 @@ guessing.
 
 ## 4. Budget & payment
 
-Deep Research bills per call at $0.50/call:
+Deep Research bills at the published $0.50/call rate (see `https://www.fodda.ai/pricing`):
 - `fast` - 20 calls → **~$10**
 - `comprehensive` - 30 calls → **~$15**
 
 Both paths surface the exact price before charging:
-- **No credentials (recommended for agents):** call the endpoint → `402 Payment Required`
-  with the exact price for this request → pay with `Authorization: Bearer spt_xxx`. Zero
-  onboarding.
-- **Account key, low credits:** launch returns `403 INSUFFICIENT_CREDITS` with
-  `required_tokens` and the SPT option.
+- **No credentials (agentic `402`):** call the endpoint → `402 Payment Required` returns the
+  challenge (`PAYMENT-REQUIRED` / `payment_rails`) for x402 Base USDC, AP2, or Stripe agent
+  credit bundle.
+- **Account key, low credits:** launch returns `403 INSUFFICIENT_CREDITS` with upgrade/top-up
+  details.
 
 The agent SHOULD surface the price to the requester if it exceeds any ceiling it was given,
 and MUST NOT loop-retry a paid job.

@@ -3,12 +3,12 @@ id: FODDA-UCS-CONSULT-001
 name: fodda-synthetic-consultant
 offering_key: skill.expert_consult
 title: Fodda Synthetic Consultant
-description: Consult a named synthetic expert (a Fodda Human Agent - e.g. Piers Fawkes, Ben Dietz) grounded in that expert's own knowledge graph. Routes the question to the right expert, gets an attributed opinion with itemized sources, and follows cross-lane referrals when a question leaves the expert's domain. Use for "what would an expert say about X."
-version: 1.0.0
+description: Consult a named Fodda Human Agent (living industry leader e.g. Piers Fawkes, Ben Dietz) or Synthetic Analyst (role persona e.g. brand-cmo) grounded in curated knowledge graphs. Routes the question to the right expert, gets an attributed opinion with itemized sources, and follows cross-lane referrals when a question leaves the expert's domain. Use for "what would an expert say about X."
+version: 1.1.0
 compliance: RFC-2119
 owner: Fodda / PSFK
 created: 2026-08-02
-updated: 2026-08-02
+updated: 2026-11-17
 ---
 
 # Fodda Synthetic Consultant
@@ -29,11 +29,8 @@ their graph → (if the question crossed lanes) the colleague they referred you 
 named - "Piers Fawkes's Retail Agent says…", never "Fodda says."
 
 ## How to build it (composition)
-1. **Pick the expert** - `GET /v1/analysts` (`list_analysts`) and match the question's domain
-   to the right expert's lane. If several fit, prefer the most specific.
-2. **Consult** - `POST /v1/analysts/consult` (`consult_analyst`) with the question and the
-   chosen expert. This is conversational: the agent MAY run follow-up turns to sharpen, each
-   turn billed.
+1. **Pick the expert or analyst** - call `find_expert` (for living Human Agents across 4,200+ specialists) or `GET /v1/analysts` (`list_analysts` for Synthetic Analysts & Classic Agents) and match the question's domain. If several fit, prefer the most specific.
+2. **Consult** - call `consult_human_agent` (`/v1/human-agents/*`) for living Human Agents, or `consult_analyst` (`POST /v1/analysts/consult`) for Synthetic Analysts / Classic Agents, with the question and chosen ID. This is conversational: the agent MAY run follow-up turns to sharpen, each turn billed.
 3. **Honor referrals** - a Fodda expert **declines questions outside its lane and refers you to
    a colleague's agent.** The agent MUST follow one such referral hop when it happens, re-run
    the consult with the referred expert, and attribute both.

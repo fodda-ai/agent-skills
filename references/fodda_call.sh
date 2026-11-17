@@ -4,11 +4,11 @@
 #   fodda_call.sh GET  "/v1/brand-intelligence/nike"
 #   fodda_call.sh POST "/v1/research/deep-dive" '{"query":"...","tier":"comprehensive"}'
 #
-# Auth (via use-shared-credential), preferred first:
-#   FODDA_SPT      -> Authorization: Bearer <token>   (agent pay-per-call)
-#   FODDA_API_KEY  -> X-API-Key: <key>
+# Auth (via environment or use-shared-credential):
+#   FODDA_API_KEY       -> X-API-Key: <key>
+#   FODDA_PAYMENT_SIG   -> PAYMENT-SIGNATURE: <base64> (optional x402 Base USDC)
 #
-# Prints the JSON response to stdout. On 402 (payment required) prints the price block to
+# Prints the JSON response to stdout. On 402 (payment required) prints the challenge details to
 # stderr and exits 3 so the caller can surface the cost. Never echoes the credential.
 set -euo pipefail
 
@@ -16,9 +16,9 @@ METHOD="${1:?method}"; PATH_="${2:?path}"; BODY="${3:-}"
 BASE="${FODDA_API_URL:-https://api.fodda.ai}"
 
 auth=()
-if   [[ -n "${FODDA_SPT:-}" ]];     then auth=(-H "Authorization: Bearer ${FODDA_SPT}")
-elif [[ -n "${FODDA_API_KEY:-}" ]]; then auth=(-H "X-API-Key: ${FODDA_API_KEY}")
-else echo "error: set FODDA_SPT or FODDA_API_KEY (use-shared-credential)" >&2; exit 2; fi
+if   [[ -n "${FODDA_API_KEY:-}" ]];     then auth=(-H "X-API-Key: ${FODDA_API_KEY}")
+elif [[ -n "${FODDA_PAYMENT_SIG:-}" ]]; then auth=(-H "PAYMENT-SIGNATURE: ${FODDA_PAYMENT_SIG}")
+else echo "error: set FODDA_API_KEY (create at https://app.fodda.ai) or FODDA_PAYMENT_SIG" >&2; exit 2; fi
 
 args=(-sS -w '\n%{http_code}' -X "$METHOD" "${BASE}${PATH_}" "${auth[@]}")
 [[ -n "$BODY" ]] && args+=(-H "Content-Type: application/json" -d "$BODY")
@@ -28,8 +28,8 @@ code="$(tail -n1 <<<"$resp")"; json="$(sed '$d' <<<"$resp")"
 
 case "$code" in
   200|201|202) printf '%s\n' "$json"; exit 0 ;;
-  402) echo "402 Payment Required - pay per-call with an SPT (Authorization: Bearer). Price:" >&2
-       jq -r '.price // .required_tokens // .' <<<"$json" >&2; exit 3 ;;
+  402) echo "402 Payment Required - see x402 Base USDC / AP2 / agent credit bundle options:" >&2
+       jq -r '.payment_rails // .price // .' <<<"$json" >&2; exit 3 ;;
   403) echo "403 - credits/auth. Details:" >&2; jq -r '.message // .' <<<"$json" >&2; exit 3 ;;
   *)   echo "HTTP $code:" >&2; jq -r '.message // .error // .' <<<"$json" >&2; exit 1 ;;
 esac

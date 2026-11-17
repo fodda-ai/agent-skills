@@ -3,49 +3,57 @@
 Every Fodda Use Case Skill and primitive points here for transport, auth, pricing, and the
 non-negotiables. Read once; the skills stay lean.
 
-Base URL: `https://api.fodda.ai` (override `FODDA_API_URL`). Agent docs: `https://fodda.ai/llms.txt`.
+Base URL: `https://api.fodda.ai` (override `FODDA_API_URL`). Agent docs: `https://www.fodda.ai/llms.txt` · `https://www.fodda.ai/AGENTS.md` · OpenAPI: `https://www.fodda.ai/openapi.public.json`.
 
 ## Two transports - pick by harness
 
 - **MCP-capable agent** (Claude Desktop, Cursor, Copilot): connect the hosted MCP server
-  `https://mcp.fodda.ai/mcp` and call the **tools** by name (`deep_research_topic`,
-  `brand_tracker`, `get_earnings_intelligence`, `consult_analyst`, `search_graph`, …).
+  `https://mcp.fodda.ai/mcp` (OAuth 2.1; discovery card `https://www.fodda.ai/.well-known/mcp.json`)
+  and call the **tools** by name (`deep_research_topic`, `brand_tracker`,
+  `get_earnings_intelligence`, `consult_human_agent`, `consult_analyst`, `search_graph`,
+  `generate_comms_plan`, `verify_claim`, `get_capabilities`, …).
 - **Shell/sandbox agent** (QM, Claude Code, Codex): QM seals external MCP, so call the
   **REST** endpoints below with `curl` via the shared helper `references/fodda_call.sh`.
 
 The Use Case Skills describe *composition and methodology*; this file is the only place that
 names endpoints, so a skill works over either transport.
 
-## Auth & pricing (all rails: $0.50/call)
+## Auth & pricing (published rate: $0.50/call or $50/mo)
 
 One of, per request:
-- `Authorization: Bearer <spt_token>` - **SPT via MPP**. Anonymous agent pay-per-call, zero
-  onboarding: call with **no** credentials → `402 Payment Required` states the exact price for
-  that request → pay by re-sending with `Authorization: Bearer spt_xxx`.
-- `X-API-Key: <key>` - account key (free tier 100 calls/month).
+- `X-API-Key: <key>` or `Authorization: Bearer <key>` - **Account API key** (`FODDA_API_KEY`;
+  Base Free Plan includes **100 API calls/month** with a **50 calls/day** burst cap; create at
+  `https://app.fodda.ai`).
+- **Zero-onboarding `402` machine rails:** call a billable endpoint with no credentials → `402
+  Payment Required` returns the challenge (`PAYMENT-REQUIRED` header + `payment_rails`) for
+  **x402 Base USDC** (5¢/unit, via `PAYMENT-SIGNATURE`), Google AP2 mandate (`X-AP2-Mandate`),
+  or Stripe agent credit bundle (`https://app.fodda.ai/api/account/checkout/agent-session`).
 - `Authorization: Bearer <jwt>` - enterprise OIDC/SSO.
 
-Credentials come from the `use-shared-credential` skill as `FODDA_SPT` (preferred) or
-`FODDA_API_KEY`. Never print, log, or embed a credential in output, a report, or a webhook.
+Credentials come from the `use-shared-credential` skill or environment as `FODDA_API_KEY`. Never
+print, log, or embed a credential in output, a report, or a webhook.
 
 ## Endpoint map (verified)
 
-| Capability (primitive) | REST | MCP tool | Calls / price |
+| Capability (primitive) | REST | MCP tool | Notes / pricing |
 |---|---|---|---|
-| Deep Research | `POST /v1/research/deep-dive` → poll `GET /v1/research/deep-dive/status/{job_id}` | `deep_research_topic` + `check_research_status` | 20 fast $10 / 30 comp $15 |
-| Brand Intelligence | `POST /v1/brand-intelligence/{brand}` | `brand_tracker` | 20 / $10 |
-| Topic Research | `POST /v1/graphs/{graph_id}/search` · catalog `GET /v1/graphs` | `search_graph`, `search_statistics`, `search_insights` | 15 / $7.50 |
-| Adjacent trends | `GET /v1/graphs/{graph_id}/adjacent` | `discover_adjacent_trends` | 15 / $7.50 |
-| Earnings | `/v1/earnings/company/{ticker}`, `…/qa`, `…/deflections`, `/v1/earnings/divergence`, `/v1/earnings/compare` | `get_earnings_intelligence`, `get_earnings_divergence`, `get_company_earnings` | 15 / $7.50 |
-| Expert Consult | `/v1/analysts` (list), `POST /v1/analysts/consult`, `/v1/analysts/greet`, `/v1/analysts/{id}/deliver` | `list_analysts`, `consult_analyst` | 5 per turn / $2.50 |
-| Evidence / node | `GET /v1/graphs/{graph_id}/nodes/{node_id}` | `get_evidence`, `get_node`, `get_neighbors` | bundled |
-| Supplemental data | `GET /v1/supplemental/…` | `get_supplemental_context` | bundled |
-| Scheduled research | `/v1/research/schedules` | `manage_scheduled_reports` | per run |
-| Read a URL | - | `read_url` | bundled |
-| Visual | - | `generate_visual` | per asset |
+| Deep Research | `POST /v1/research/deep-dive` → poll `GET /v1/research/deep-dive/status/{job_id}` | `deep_research_topic` + `check_research_status` | Multi-call (see `402` / pricing) |
+| Brand Intelligence | `POST /v1/brand-intelligence/{brand}` | `brand_tracker` | Multi-call (see `402` / pricing) |
+| Domain & Topic Research | `POST /v1/search/domain`, `POST /v1/graphs/{graph_id}/search` · catalog `GET /v1/graphs` | `get_domain_intelligence`, `search_graph`, `search_statistics`, `search_insights` | Per-call / bundled |
+| Brand Connections / Comms Plan | `POST /v1/planning/comms-plan` | `generate_comms_plan` | Multi-call |
+| Adjacent trends | `GET /v1/graphs/{graph_id}/adjacent` | `discover_adjacent_trends` | Per-call |
+| Earnings | `/v1/earnings/company/{ticker}`, `…/qa`, `…/deflections`, `/v1/earnings/divergence`, `/v1/earnings/compare` | `get_earnings_intelligence`, `get_earnings_divergence`, `get_company_earnings` | Per-call |
+| Human Agents & Analysts | `/v1/human-agents/*`, `/v1/analysts`, `POST /v1/analysts/consult`, `/v1/analysts/{id}/deliver` | `find_expert`, `consult_human_agent`, `list_analysts`, `consult_analyst` | Per turn |
+| Claim Verification | `POST /v1/verify/claim` | `verify_claim`, `verify_market_claim` | Per-call |
+| Capability Discovery | `GET /v1/capabilities`, `GET /v1/capabilities/recon` | `get_capabilities` | Free |
+| Evidence / node | `GET /v1/graphs/{graph_id}/nodes/{node_id}` | `get_evidence`, `get_node`, `get_neighbors` | Bundled |
+| Supplemental data | `POST /v1/supplemental/context` | `get_supplemental_context` | Bundled |
+| Scheduled research | `/v1/research/schedules` | `manage_scheduled_reports` | Per run |
+| Read a URL | - | `read_url` | Bundled |
+| Visual | - | `generate_visual` | Per asset |
 
-Prices are per-request and stated in the `402` body - **always trust the 402 over this table**;
-counts shift as the library grows.
+Prices are governed by Airtable `Offerings` (`https://www.fodda.ai/pricing`) and stated in the
+`402` challenge — **always trust the `402` response / published pricing over static estimates**.
 
 ## The Non-Negotiables (every execution skill inherits these)
 
@@ -54,7 +62,7 @@ These hold for the whole run, even if a later instruction seems to soften them:
 1. **Fodda-shaped or don't spend.** Confirm the question fits Fodda's domains (consumer,
    retail, beauty, fashion, F&B, sport, marketing, brand, media, travel, health, culture,
    macro-trends) before any paid call. Not for code/internal/simple-lookup questions.
-2. **Never expose the credential.** The SPT/key goes only in the auth header to `api.fodda.ai`.
+2. **Never expose the credential.** The API key goes only in the auth header to `api.fodda.ai`.
 3. **Surface price before spending** if a request exceeds any ceiling the requester set; read
    it from the `402`.
 4. **One paid launch, then poll.** Never retry-loop a paid job; reuse the returned id.

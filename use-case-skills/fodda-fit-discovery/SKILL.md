@@ -4,11 +4,11 @@ name: fodda-fit-discovery
 offering_key: skill.fit_discovery
 title: Fodda Fit Discovery (Integration Auditor)
 description: Analyze a codebase offline and produce a report of where Fodda's expert intelligence would add value - and, honestly, where it wouldn't. The adoption/discovery use case. Runs entirely local; makes no Fodda calls.
-version: 2.4.0
+version: 2.7.0
 compliance: RFC-2119
 owner: Fodda / PSFK
 created: 2026-06-08
-updated: 2026-08-02
+updated: 2026-11-17
 ---
 
 # Fodda Fit Discovery
