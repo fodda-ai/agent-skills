@@ -52,6 +52,62 @@ deliverable, so it ships as a Use Case Skill (above) *and* is composable by othe
 Any of these can be promoted to its own single-capability Use Case Skill (as Deep Research is)
 if there's demand - e.g. a standalone **Topic Brief**.
 
+## Hermes Agent Setup
+
+Fodda works with [Hermes Agent](https://hermes-agent.nousresearch.com) in two ways:
+
+1. **Native Streamable HTTP MCP (works today, zero code):** add this block to `~/.hermes/config.yaml`:
+
+```yaml
+# ~/.hermes/config.yaml
+mcp_servers:
+  fodda:
+    url: "https://mcp.fodda.ai/mcp"
+    transport: "streamable"
+    headers:
+      Authorization: "Bearer YOUR_FODDA_API_KEY"
+```
+
+2. **Hermes Plugin + `agentskills.io` Packs:** install [`fodda-ai/hermes-plugin`](https://github.com/fodda-ai/hermes-plugin) (6 consolidated tools backed by `FODDA_API_KEY` for headless and scheduled runs) alongside these Hermes- and OpenClaw-ready skills in `use-case-skills/`:
+   - [`fodda-market-signal-monitor`](use-case-skills/fodda-market-signal-monitor/SKILL.md) — recurring daily/weekly brand, competitor, and category signal monitor built for scheduled runs
+   - [`fodda-brand-intelligence`](use-case-skills/fodda-brand-intelligence/SKILL.md) — on-demand evidence-backed brand and competitor dossier
+   - [`fodda-expert-consultation`](use-case-skills/fodda-expert-consultation/SKILL.md) — discover and consult living Human Agents, Classic Agents, and Synthetic Analysts
+
+## OpenClaw & ClawHub Setup
+
+OpenClaw connects directly to Fodda's hosted Streamable HTTP MCP server (`https://mcp.fodda.ai/mcp`) and consumes the exact same `use-case-skills/` bundles (with `metadata.openclaw` frontmatter) published to [ClawHub](https://clawhub.ai).
+
+### CLI Setup
+
+```bash
+openclaw mcp add fodda \
+  --url https://mcp.fodda.ai/mcp \
+  --transport streamable-http
+
+# Verify connectivity
+openclaw mcp doctor fodda --probe
+```
+
+### Config File (`~/.openclaw/openclaw.json`)
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "fodda": {
+        "url": "https://mcp.fodda.ai/mcp",
+        "transport": "streamable-http",
+        "headers": {
+          "Authorization": "Bearer YOUR_FODDA_API_KEY"
+        }
+      }
+    }
+  }
+}
+```
+
+> **Autonomous x402 Base USDC support:** For wallet-equipped OpenClaw agents (e.g., via an x402 payer extension), unauthenticated billable calls to `https://api.fodda.ai/v1/*` return HTTP `402` with a canonical `PAYMENT-REQUIRED` header (`eip155:8453`, Base USDC, EIP-3009) alongside `human_bridge` signup/pricing details. See [www.fodda.ai/pricing](https://www.fodda.ai/pricing).
+
 ## Install
 
 - **MCP-capable agent (recommended):** connect `https://mcp.fodda.ai/mcp` (OAuth 2.1; discovery
