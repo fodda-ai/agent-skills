@@ -69,6 +69,7 @@ mcp_servers:
 ```
 
 2. **Hermes Plugin + `agentskills.io` Packs:** install [`fodda-ai/hermes-plugin`](https://github.com/fodda-ai/hermes-plugin) (6 consolidated tools backed by `FODDA_API_KEY` for headless and scheduled runs) alongside these Hermes- and OpenClaw-ready skills in `use-case-skills/`:
+   - [`fodda-market-intelligence`](use-case-skills/fodda-market-intelligence/SKILL.md) — canonical broad market, consumer, and competitive intelligence entry point with cited evidence
    - [`fodda-market-signal-monitor`](use-case-skills/fodda-market-signal-monitor/SKILL.md) — recurring daily/weekly brand, competitor, and category signal monitor built for scheduled runs
    - [`fodda-brand-intelligence`](use-case-skills/fodda-brand-intelligence/SKILL.md) — on-demand evidence-backed brand and competitor dossier
    - [`fodda-expert-consultation`](use-case-skills/fodda-expert-consultation/SKILL.md) — discover and consult living Human Agents, Classic Agents, and Synthetic Analysts

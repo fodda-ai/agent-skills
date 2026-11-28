@@ -6,6 +6,7 @@ All notable changes to `fodda-ai/agent-skills` are documented in this file.
 
 ### Added
 - **Hermes Agent & OpenClaw / ClawHub shared skills (`use-case-skills/`):**
+  - `use-case-skills/fodda-market-intelligence/SKILL.md` — canonical broad market, consumer, and competitive intelligence skill optimized for ClawHub lexical/semantic search (`research,knowledge,integrations`) and Hermes Skills Hub propagation.
   - `use-case-skills/fodda-market-signal-monitor/SKILL.md` — recurring daily/weekly watchlist monitoring skill with persistent memory diffing (**What Changed / Why It Matters / Next Move**), `metadata.openclaw` frontmatter (`requires.env: [FODDA_API_KEY]`, `primaryEnv: FODDA_API_KEY`), and non-retryable `402` guardrails.
   - `use-case-skills/fodda-brand-intelligence/SKILL.md` — on-demand evidence-backed brand, competitor, and earnings dossier with `metadata.openclaw` frontmatter and named-graph attribution.
   - `use-case-skills/fodda-expert-consultation/SKILL.md` — living Human Agents vs. Classic/Synthetic Analysts routing with `metadata.openclaw` frontmatter and mandatory third-person attribution rules.
