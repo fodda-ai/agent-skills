@@ -14,6 +14,9 @@ All notable changes to `fodda-ai/agent-skills` are documented in this file.
   - Posts grounded, file/line-cited answers (or a failure notice on `if: failure()`) back to the originating `#fodda-dev` Slack thread with a link to the GitHub Actions run.
   - Configured repository Actions secrets `GEMINI_API_KEY` and `SLACK_BOT_TOKEN` on `fodda-ai/agent-skills`.
 
+### Changed
+- Upgraded ClawHub categories (`research,knowledge,integrations`) and 5 pure-intent search topics across `fodda-market-signal-monitor`, `fodda-brand-intelligence`, and `fodda-expert-consultation` to match `fodda-market-intelligence` (removing redundant `fodda` topic slot).
+
 ### Verified
 - Phase 1: YAML validated cleanly; live `repository_dispatch` (`eng-brief-read`) test run against `#fodda-dev` (`C0CGNNRHBRQ`, thread `1796101405.547739`) succeeded and posted a file/line-cited answer in-thread: https://github.com/fodda-ai/agent-skills/actions/runs/46580326216.
 - Phase 2: Both workflows validated cleanly and confirmed `state=active` in GitHub Actions (`eng-brief-planner.yml` id `436958892`, `eng-brief-builder.yml` id `436958891`); live `eng-brief-plan` dispatch succeeded and posted the implementation plan with **Approve & Open PR / Cancel** buttons to `#fodda-dev` (`C0CGNNRHBRQ`, thread `1796101405.547739`): https://github.com/fodda-ai/agent-skills/actions/runs/46647208095.
@@ -29,6 +32,9 @@ All notable changes to `fodda-ai/agent-skills` are documented in this file.
 - **README setup guides (`README.md`):**
   - Added **Hermes Agent Setup** (`~/.hermes/config.yaml` Streamable HTTP MCP snippet for `https://mcp.fodda.ai/mcp` + `fodda-ai/hermes-plugin` reference).
   - Added **OpenClaw & ClawHub Setup** (`openclaw mcp add fodda`, `~/.openclaw/openclaw.json` Streamable HTTP MCP snippet, and x402 Base USDC note).
+
+### Changed
+- Upgraded ClawHub categories (`research,knowledge,integrations`) and 5 pure-intent search topics across `fodda-market-signal-monitor`, `fodda-brand-intelligence`, and `fodda-expert-consultation` to match `fodda-market-intelligence` (removing redundant `fodda` topic slot).
 
 ### Verified
 - **Live x402 Base USDC `402` check (`POST https://api.fodda.ai/v1/search/domain` unauthenticated):** returned HTTP `402` with canonical `PAYMENT-REQUIRED` header (`network: eip155:8453`, `scheme: exact`, `asset: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `assetTransferMethod: eip3009`, `USD Coin`) alongside `human_bridge` and `payment_rails`.
