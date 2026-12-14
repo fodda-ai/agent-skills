@@ -15,11 +15,18 @@ metadata:
     - claude
     - agentskills.io
   requires_tools:
-    - fodda_discover
-    - fodda_search
-    - fodda_brand_intel
-    - fodda_consult_expert
-    - fodda_verify_claim
+    - get_capabilities
+    - search_graph
+    - search_statistics
+    - get_supplemental_context
+    - brand_tracker
+    - get_earnings_intelligence
+    - get_earnings_divergence
+    - get_validated_trends
+    - get_evidence
+    - find_expert
+    - consult_human_agent
+    - consult_analyst
   openclaw:
     requires:
       env:
@@ -52,14 +59,14 @@ Typical requests include:
 
 ## Routing Workflow
 
-1. **Discover coverage (unbilled):** Call `fodda_discover(mode="recon", topic="<question>")` when unsure which graphs or specialists fit the topic.
+1. **Discover coverage (unbilled):** Call `get_capabilities` when unsure which graphs or specialists fit the topic.
 2. **Search curated research & live data:**
-   - Trends & consumer shifts: `fodda_search(scope="domain", query="<full semantic sentence>")`
-   - Industry reports: `fodda_search(scope="report", query="<full semantic sentence>")`
-   - Quantitative data: `fodda_search(scope="statistics", query="<full semantic sentence>")` and `fodda_search(scope="supplemental", query="<full semantic sentence>")`
-3. **Brand, competitor & earnings reads:** Call `fodda_brand_intel(mode="dossier" | "earnings" | "divergence" | "validated_trends")`.
-4. **Verify load-bearing claims:** Call `fodda_verify_claim(claim="<specific market claim>")`.
-5. **Consult specialists (when perspective is requested):** Use `fodda_consult_expert(type="human_agent")` for active living Human Agents and `fodda_consult_expert(type="analyst")` for Classic/Synthetic Analysts. Never fabricate direct quotes inside quotation marks for living Human Agents.
+   - Trends, consumer shifts and industry reports: `search_graph` with a full semantic sentence
+   - Quantitative data: `search_statistics` with a full semantic sentence
+   - Live institutional signals: `get_supplemental_context` with a full semantic sentence
+3. **Brand, competitor & earnings reads:** Call `brand_tracker` (brand dossier), `get_earnings_intelligence` (earnings), `get_earnings_divergence` (divergence) or `get_validated_trends` (earnings-corroborated trends).
+4. **Verify load-bearing claims:** Call `search_statistics` for the figure, then `get_evidence` for its cited source.
+5. **Consult specialists (when perspective is requested):** Find a match with `find_expert`, then use `consult_human_agent` for active living Human Agents and `consult_analyst` for Classic/Synthetic Analysts. Never fabricate direct quotes inside quotation marks for living Human Agents.
 
 ## Guardrails & Attribution
 

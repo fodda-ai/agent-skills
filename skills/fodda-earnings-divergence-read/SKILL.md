@@ -41,9 +41,9 @@ tied to the specific Q&A exchange.
 4. **Synthesize** - describe, attribute to the transcript, and stop at analysis (see guardrail).
 
 ## Budget
-**~$7.50** - this is the Earnings offering (`get_earnings_divergence` bills as `earnings_intelligence`,
+**~$7.50** - this is the Earnings offering (`get_earnings_divergence` is billed under the Earnings Intelligence offering,
 15 calls), a single-capability deliverable. An optional category tie-in via `search_graph` adds a
-separate `topic_research` call (~$7.50) if you run it. Read the exact price from each `402`.
+separate `search_graph` call (~$7.50) if you run it. Read the exact price from each `402`.
 
 ## Definition of done
 - Each divergence cites the specific Q&A exchange / transcript line.

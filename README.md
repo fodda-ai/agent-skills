@@ -1,5 +1,19 @@
 # Fodda Agent Skills
 
+## Install in one line
+
+```bash
+npx skills add fodda-ai/agent-skills --skill '*' --agent claude-code -y
+```
+
+```bash
+gh skill install fodda-ai/agent-skills --all --agent claude-code
+```
+
+Change `--agent claude-code` to your harness (see `npx skills add --help` or `gh skill install --help`).
+Then run `/fodda-start`, the router that picks the right skill for your job. Manual install and the
+MCP connection are described under [Install](#install).
+
 Installable skills that let any agent use Fodda's expert intelligence. Works with any MCP or
 shell agent - Claude Code, Cursor, Codex, and **QM (YC's open-source harness)**. Import the
 folder (git) or fetch a skill's `.md` by URL.
@@ -10,27 +24,29 @@ job. **Primitives** are the thin building blocks they compose. Start with the sh
 
 ## Use Case Skills (the catalog)
 
+**Start here:** [Fodda Start](use-case-skills/fodda-start/SKILL.md) (`/fodda-start`) is the router. It maps your job to one of the skills below.
+
 **Single-capability deliverables** - one Fodda call already returns a finished product; the skill fires it, pays, and presents it:
 
 | Skill | Deliverable | Call | ~Cost |
 |---|---|---|---|
-| [Deep Research Brief](use-case-skills/deep-research/SKILL.md) | Cited editorial narrative report | `deep_research_topic` *(also composable)* | ~$10-15 |
-| [Brand Intelligence](use-case-skills/brand-intelligence/SKILL.md) | One-brand complete profile (footprint, ranked co-occurring brands, lifecycle) | `brand_tracker` | ~$10 |
-| [Earnings Divergence Read](use-case-skills/earnings-divergence-read/SKILL.md) | Where management deflects vs analyst pressure | `get_earnings_divergence` | ~$7.50 |
-| [Synthetic & Human Consultant](use-case-skills/synthetic-consultant/SKILL.md) | A named expert's attributed opinion (+ routing/referral) | `consult_human_agent` / `consult_analyst` | ~$2.50/turn |
+| [Deep Research Brief](use-case-skills/fodda-deep-research/SKILL.md) | Cited editorial narrative report | `deep_research_topic` *(also composable)* | ~$10-15 |
+| [Brand Intelligence](use-case-skills/fodda-brand-intelligence/SKILL.md) | One-brand complete profile (footprint, ranked co-occurring brands, lifecycle) | `brand_tracker` | ~$10 |
+| [Earnings Divergence Read](use-case-skills/fodda-earnings-divergence-read/SKILL.md) | Where management deflects vs analyst pressure | `get_earnings_divergence` | ~$7.50 |
+| [Synthetic & Human Consultant](use-case-skills/fodda-synthetic-consultant/SKILL.md) | A named expert's attributed opinion (+ routing/referral) | `consult_human_agent` / `consult_analyst` | ~$2.50/turn |
 
 **Synthesis & composed deliverables** - Fodda returns components; the skill assembles them:
 
 | Skill | Deliverable | Composes | ~Cost |
 |---|---|---|---|
-| [Topic Brief](use-case-skills/topic-brief/SKILL.md) | Quick cited answer (graph-only, no web) | topic + stats + insights + evidence | ~$7.50 |
-| [Competitive Landscape Brief](use-case-skills/competitive-landscape-brief/SKILL.md) | Category/field landscape (several players) | deep research + brand + earnings + adjacent | ~$60 |
-| [Pitch Prep & Pressure-Test](use-case-skills/pitch-prep-pressure-test/SKILL.md) | Red-team a brief before it ships | read_url + topic + evidence + visual | ~$15 |
-| [Category / Trend Watch](use-case-skills/category-trend-watch/SKILL.md) | Recurring category radar → Slack/email | scheduled + topic + adjacent | ~$15/run |
+| [Topic Brief](use-case-skills/fodda-topic-brief/SKILL.md) | Quick cited answer (graph-only, no web) | topic + stats + insights + evidence | ~$7.50 |
+| [Competitive Landscape Brief](use-case-skills/fodda-competitive-landscape-brief/SKILL.md) | Category/field landscape (several players) | deep research + brand + earnings + adjacent | ~$60 |
+| [Pitch Prep & Pressure-Test](use-case-skills/fodda-pitch-prep/SKILL.md) | Red-team a brief before it ships | read_url + topic + evidence + visual | ~$15 |
+| [Category / Trend Watch](use-case-skills/fodda-category-trend-watch/SKILL.md) | Recurring category radar → Slack/email | scheduled + topic + adjacent | ~$15/run |
 
 **Discovery** (offline, no calls): [Fodda Fit Discovery](use-case-skills/fodda-fit-discovery/SKILL.md) - where Fodda fits a codebase. Free.
 
-**Expert deliverables (bridge):** [Commission Expert Deliverable](use-case-skills/commission-expert-deliverable/SKILL.md) - commission a named Digital Twin expert's packaged offering via `request_deliverable`. **Account + credits only** (a different rail from the per-call platform skills). Price = the chosen offering's `published_price_usd`.
+**Expert deliverables (bridge):** [Commission Expert Deliverable](use-case-skills/fodda-commission-expert-deliverable/SKILL.md) - commission a named Digital Twin expert's packaged offering via `request_deliverable`. **Account + credits only** (a different rail from the per-call platform skills). Price = the chosen offering's `published_price_usd`.
 
 ## Capabilities (primitives the skills compose)
 
@@ -46,7 +62,7 @@ deliverable, so it ships as a Use Case Skill (above) *and* is composable by othe
 | Brand Connections / Comms Plan | `/v1/planning/comms-plan` · `generate_comms_plan` |
 | Earnings Intelligence | `/v1/earnings/*` · `get_earnings_intelligence` |
 | Human Agents & Analysts | `/v1/human-agents/*`, `/v1/analysts/consult` · `consult_human_agent`, `find_expert`, `consult_analyst` |
-| Claim Verification | `/v1/verify/claim` · `verify_claim`, `verify_market_claim` |
+| Claim Verification | `/v1/verify/claim` · no MCP claim tool (retired); use `search_statistics` + `get_evidence` |
 | Capability Discovery | `/v1/capabilities` · `get_capabilities` |
 
 Any of these can be promoted to its own single-capability Use Case Skill (as Deep Research is)

@@ -40,7 +40,7 @@ requester's own argument; it does not write their pitch for them.
    gate on the human's decision.
 
 ## Budget
-**~$15** = `topic_research` $7.50 + `adjacent_trends` $7.50. (`read_url`, `get_evidence`, and
+**~$15** = `search_graph` $7.50 + `discover_adjacent_trends` $7.50. (`read_url`, `get_evidence`, and
 `generate_visual` are bundled utilities, not separately priced offerings.) Read exact prices from
 each `402`.
 

@@ -3,7 +3,7 @@ id: FODDA-UCS-TOPICBRIEF-001
 name: fodda-topic-brief
 offering_key: skill.topic_brief
 title: Fodda Topic Brief
-description: Answer a focused research question with a short, cited brief synthesized from Fodda's expert graphs - trends, the numbers behind them, and expert quotes. The fast, cheaper cousin of Deep Research: single-pass, graph-only, no live web. Use for a quick defensible answer, not a full report.
+description: "Answer a focused research question with a short, cited brief synthesized from Fodda's expert graphs - trends, the numbers behind them, and expert quotes. The fast, cheaper cousin of Deep Research: single-pass, graph-only, no live web. Use for a quick defensible answer, not a full report."
 version: 1.0.0
 compliance: RFC-2119
 owner: Fodda / PSFK

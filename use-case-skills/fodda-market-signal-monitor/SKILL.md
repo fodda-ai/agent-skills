@@ -14,9 +14,12 @@ metadata:
     - claude
     - agentskills.io
   requires_tools:
-    - fodda_brand_intel
-    - fodda_search
-    - fodda_consult_expert
+    - brand_tracker
+    - search_graph
+    - get_validated_trends
+    - get_supplemental_context
+    - find_expert
+    - consult_human_agent
   openclaw:
     requires:
       env:
@@ -39,12 +42,12 @@ Designed for scheduled recurring runs (daily or weekly) in Hermes Agent or any `
 Execute these four steps once per trigger:
 
 1. **Watchlist signal pull:**
-   - For a primary brand watchlist, call `fodda_brand_intel(mode="dossier", brand="<brand>")` (or `fodda_search(scope="batch", queries=[...])` with up to 10 semantic, outcome-oriented full-sentence queries—never single keywords).
+   - For a primary brand watchlist, call `brand_tracker(brand_name="<brand>")` (or `search_graph` with semantic, outcome-oriented full-sentence queries—never single keywords).
 2. **Corroborate with earnings and live institutional data:**
-   - Call `fodda_brand_intel(mode="validated_trends", topic="<theme>", sector="<sector>")` to check whether executive earnings calls corroborate the shift.
-   - Call `fodda_search(scope="supplemental", query="<semantic question>", brands=[...])` to pull corroborating live institutional signals.
+   - Call `get_validated_trends(search="<theme>", sector="<sector>")` to check whether executive earnings calls corroborate the shift.
+   - Call `get_supplemental_context(query="<semantic question>", brands=[...])` to pull corroborating live institutional signals.
 3. **Pressure-test the sharpest signal with a living Human Agent:**
-   - Identify one relevant active living Human Agent via `fodda_discover(mode="experts")` (if not already cached in memory) and call `fodda_consult_expert(type="human_agent", analyst_id="<id>", query="<sharpest signal question>")`.
+   - Identify one relevant active living Human Agent via `find_expert` (if not already cached in memory) and call `consult_human_agent(analyst_id="<id>", query="<sharpest signal question>")`.
    - Never fabricate direct quotes inside quotation marks for living Human Agents. Explicitly attribute the perspective to querying their Human Agent through Fodda.
 4. **Diff against prior memory and deliver the brief:**
    - Compare findings against the previous run stored in persistent memory.
