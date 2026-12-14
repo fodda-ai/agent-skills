@@ -48,7 +48,9 @@ Also flagged: several skills derive their figures as calls x $0.50. Airtable set
 - Frontmatter parsed with js-yaml: 14 of 14 valid; folder equals `name` for all 14; no duplicate names.
 - `npx skills add <branch path> --skill '*' --agent claude-code -y` into a clean git folder: "Found 14 skills", 14 installed.
 - `gh skill install --from-local <branch path> --all --agent claude-code` into a clean git folder: 14 installed. An earlier run failed on fodda-topic-brief; that is the YAML bug fixed above.
-- Not run: the README's GitHub-form commands (`fodda-ai/agent-skills`). They fetch the default branch, which has the old layout until this branch merges to `main`. Run them after merge.
+- Post-merge GitHub-form install (2026-12-13, `main` @ `741f5fe`, clean folders):
+  - `npx skills add fodda-ai/agent-skills --skill '*' --agent claude-code -y` → `Found 14 skills`, `Installed 14 skills` (`.claude/skills` count: 14).
+  - `gh skill install fodda-ai/agent-skills --all --agent claude-code` → `Using ref main (741f5fee)`, installed all 14 skills (`.claude/skills` count: 14).
 
 ### Open for Piers
 - Price audit resolved (2026-12-13, per Piers): Airtable `Offerings` is the source of truth; removed all dollar estimates from the skills and README catalog (now pointing to `https://www.fodda.ai/pricing` and live `402` responses); removed `$50/month` from `README.md` and `references/fodda-api.md`; kept `5¢/unit` (x402) as confirmed; `consult_human_agent` confirmed absent from Airtable `Offerings` (84 records checked; closest rows `consult_analyst`/`expert_agent`/`expert_graph_read` at `15`) — decision: align `consult_human_agent` to `consult_analyst` (`$15`).
