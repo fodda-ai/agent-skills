@@ -21,9 +21,9 @@ Run when the requester wants a **quick cited answer** to a focused question - th
 trends, the key numbers, what experts say - without the cost or depth of a full report. The
 topic MUST be in a Fodda domain.
 
-> **This vs Deep Research:** Topic Brief is **single-pass, graph-only, ~$7.50** - fast and
-> cheap. `fodda-deep-research` is **multi-pass, adds live web + institutional validation, and
-> writes a full narrative report (~$10-15)**. Escalate to Deep Research when the answer needs
+> **This vs Deep Research:** Topic Brief is **single-pass, graph-only** - fast and
+> focused. `fodda-deep-research` is **multi-pass, adds live web + institutional validation, and
+> writes a full narrative report**. Escalate to Deep Research when the answer needs
 > to be comprehensive or board-ready.
 
 ## The deliverable
@@ -42,7 +42,7 @@ supporting numbers and quotes, and writes a **short cited brief** (3-5 tight fin
    one-line "so what." Not a raw result dump.
 
 ## Budget
-≈ **15 calls ≈ $7.50** (the Topic Research offering). Read the exact price from the `402`.
+Billed under the Topic Research offering (see `https://www.fodda.ai/pricing`). Read the exact price from the `402`.
 
 ## Definition of done
 - 3-5 synthesized findings, each cited to a **named** graph/source - not a list of raw hits.

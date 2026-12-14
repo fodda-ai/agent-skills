@@ -51,12 +51,12 @@ Also flagged: several skills derive their figures as calls x $0.50. Airtable set
 - Not run: the README's GitHub-form commands (`fodda-ai/agent-skills`). They fetch the default branch, which has the old layout until this branch merges to `main`. Run them after merge.
 
 ### Open for Piers
-- Price audit above: decide each figure.
-- ClawHub: republish the changed skills. Not done here.
-- Website agent: update `llms.txt` and any skill-path listings to the new folder names. Not edited here.
-- QM git import: `skills/` holds a copy of every skill. Confirm QM does not import both trees.
-- Hermes plugin: the legacy `fodda_*` names were the Hermes plugin's six consolidated tools. Skills now name MCP tools; Hermes users reach the same tools through native MCP (see README). Confirm the plugin does not still need these names.
-- `app.fodda.ai/skills/deep-research.md` (fetch-by-URL in fodda-deep-research) points at the old slug. App or Website agent to confirm.
+- Price audit resolved (2026-12-13, per Piers): Airtable `Offerings` is the source of truth; removed all dollar estimates from the skills and README catalog (now pointing to `https://www.fodda.ai/pricing` and live `402` responses); removed `$50/month` from `README.md` and `references/fodda-api.md`; kept `5¢/unit` (x402) as confirmed; `consult_human_agent` confirmed absent from Airtable `Offerings` (84 records checked; closest rows `consult_analyst`/`expert_agent`/`expert_graph_read` at `15`) — decision: align `consult_human_agent` to `consult_analyst` (`$15`).
+- ClawHub: gate not met locally (`clawhub` CLI not installed); republish changed skills after PR #1 merges from an environment with ClawHub publish access.
+- Website agent hand-off: `Fodda Website/public/llms.txt` (lines 112-122) still lists the old folder slugs and "10 cited-deliverable skills"; update to the 14 normalized `use-case-skills/fodda-*` paths after merge.
+- App agent hand-off: `https://app.fodda.ai/skills/deep-research.md` (referenced in `fodda-deep-research/SKILL.md`) uses the old slug; confirm redirect or update route.
+- QM git import: no local `agent-skills` import script found in `Fodda/functions` or `Fodda/scripts`; confirm in QM's git-import config that it targets `use-case-skills/` only and does not ingest both `use-case-skills/` and `skills/`.
+- Hermes plugin (`fodda-hermes-plugin`): confirmed `plugin.yaml`, `__init__.py`, and `catalog/fodda.yaml` still expose the 5 legacy consolidated tools (`fodda_discover`, `fodda_search`, `fodda_brand_intel`, `fodda_consult_expert`, `fodda_verify_claim`); confirm with plugin owner whether legacy names are still required or if Hermes users are fully on native MCP (`https://mcp.fodda.ai/mcp`).
 
 ## [Unreleased] - 2026-12-02
 

@@ -86,9 +86,7 @@ guessing.
 
 ## 4. Budget & payment
 
-Deep Research bills at the published $0.50/call rate (see `https://www.fodda.ai/pricing`):
-- `fast` - 20 calls → **~$10**
-- `comprehensive` - 30 calls → **~$15**
+See `https://www.fodda.ai/pricing` for current `fast` and `comprehensive` offering prices.
 
 Both paths surface the exact price before charging:
 - **No credentials (agentic `402`):** call the endpoint → `402 Payment Required` returns the

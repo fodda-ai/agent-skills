@@ -44,7 +44,7 @@ Also use it for an executive brand dossier, competitive positioning read, or str
 named consumer, retail, beauty, food and beverage, fashion, sport, media, or travel brand.
 
 > **This vs Competitive Landscape Brief:** use *this* for a **single brand's** profile (one
-> call, ~$10). For the **shape of a whole category / several players** with a research
+> call). For the **shape of a whole category / several players** with a research
 > narrative, use `fodda-competitive-landscape-brief` (composed, pricier). Agents/users may
 > reach for either - pick by whether the subject is one brand or a field.
 
@@ -63,7 +63,7 @@ cited brief** - not to re-assemble it from parts.
    against curated graphs. Use this only when the requester asks for verified claims.
 
 ## Budget
-≈ **20 calls ≈ $10** (the Brand Intelligence offering). Read the exact price from the `402`.
+Billed under the Brand Intelligence offering (see `https://www.fodda.ai/pricing`). Read the exact price from the `402`.
 
 ## Guardrails & attribution
 - Attribute every finding to the **named expert or publisher graph** in the tool output

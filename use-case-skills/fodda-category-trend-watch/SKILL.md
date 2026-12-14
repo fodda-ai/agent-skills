@@ -41,8 +41,7 @@ line cited, plus a one-line "so what." Delivered to the configured Slack channel
 4. **Deliver** the digest to the destination; attribute every line to its named graph.
 
 ## Budget
-Setup ≈ topic(15). **Each run** ≈ topic(15) + adjacent(15) ≈ **30 calls ≈ $15/run** -
-recurring. Make the run cost and cadence explicit and get approval before scheduling.
+Setup runs `search_graph`. **Each recurring run** composes `search_graph` + `discover_adjacent_trends` (see `https://www.fodda.ai/pricing`). Make the run cost and cadence explicit and get approval before scheduling.
 
 ## Definition of done
 - Requester approved the recurring per-run cost and cadence before the schedule was created.

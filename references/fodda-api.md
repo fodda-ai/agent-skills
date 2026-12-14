@@ -18,7 +18,7 @@ Base URL: `https://api.fodda.ai` (override `FODDA_API_URL`). Agent docs: `https:
 The Use Case Skills describe *composition and methodology*; this file is the only place that
 names endpoints, so a skill works over either transport.
 
-## Auth & pricing (published rate: $0.50/call or $50/mo)
+## Auth & pricing (see `https://www.fodda.ai/pricing`)
 
 One of, per request:
 - `X-API-Key: <key>` or `Authorization: Bearer <key>` - **Account API key** (`FODDA_API_KEY`;

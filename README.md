@@ -28,21 +28,23 @@ job. **Primitives** are the thin building blocks they compose. Start with the sh
 
 **Single-capability deliverables** - one Fodda call already returns a finished product; the skill fires it, pays, and presents it:
 
-| Skill | Deliverable | Call | ~Cost |
-|---|---|---|---|
-| [Deep Research Brief](use-case-skills/fodda-deep-research/SKILL.md) | Cited editorial narrative report | `deep_research_topic` *(also composable)* | ~$10-15 |
-| [Brand Intelligence](use-case-skills/fodda-brand-intelligence/SKILL.md) | One-brand complete profile (footprint, ranked co-occurring brands, lifecycle) | `brand_tracker` | ~$10 |
-| [Earnings Divergence Read](use-case-skills/fodda-earnings-divergence-read/SKILL.md) | Where management deflects vs analyst pressure | `get_earnings_divergence` | ~$7.50 |
-| [Synthetic & Human Consultant](use-case-skills/fodda-synthetic-consultant/SKILL.md) | A named expert's attributed opinion (+ routing/referral) | `consult_human_agent` / `consult_analyst` | ~$2.50/turn |
+| Skill | Deliverable | Call |
+|---|---|---|
+| [Deep Research Brief](use-case-skills/fodda-deep-research/SKILL.md) | Cited editorial narrative report | `deep_research_topic` *(also composable)* |
+| [Brand Intelligence](use-case-skills/fodda-brand-intelligence/SKILL.md) | One-brand complete profile (footprint, ranked co-occurring brands, lifecycle) | `brand_tracker` |
+| [Earnings Divergence Read](use-case-skills/fodda-earnings-divergence-read/SKILL.md) | Where management deflects vs analyst pressure | `get_earnings_divergence` |
+| [Synthetic & Human Consultant](use-case-skills/fodda-synthetic-consultant/SKILL.md) | A named expert's attributed opinion (+ routing/referral) | `consult_human_agent` / `consult_analyst` |
 
 **Synthesis & composed deliverables** - Fodda returns components; the skill assembles them:
 
-| Skill | Deliverable | Composes | ~Cost |
-|---|---|---|---|
-| [Topic Brief](use-case-skills/fodda-topic-brief/SKILL.md) | Quick cited answer (graph-only, no web) | topic + stats + insights + evidence | ~$7.50 |
-| [Competitive Landscape Brief](use-case-skills/fodda-competitive-landscape-brief/SKILL.md) | Category/field landscape (several players) | deep research + brand + earnings + adjacent | ~$60 |
-| [Pitch Prep & Pressure-Test](use-case-skills/fodda-pitch-prep/SKILL.md) | Red-team a brief before it ships | read_url + topic + evidence + visual | ~$15 |
-| [Category / Trend Watch](use-case-skills/fodda-category-trend-watch/SKILL.md) | Recurring category radar → Slack/email | scheduled + topic + adjacent | ~$15/run |
+| Skill | Deliverable | Composes |
+|---|---|---|
+| [Topic Brief](use-case-skills/fodda-topic-brief/SKILL.md) | Quick cited answer (graph-only, no web) | topic + stats + insights + evidence |
+| [Competitive Landscape Brief](use-case-skills/fodda-competitive-landscape-brief/SKILL.md) | Category/field landscape (several players) | deep research + brand + earnings + adjacent |
+| [Pitch Prep & Pressure-Test](use-case-skills/fodda-pitch-prep/SKILL.md) | Red-team a brief before it ships | read_url + topic + evidence + visual |
+| [Category / Trend Watch](use-case-skills/fodda-category-trend-watch/SKILL.md) | Recurring category radar → Slack/email | scheduled + topic + adjacent |
+
+For current pricing, see `https://www.fodda.ai/pricing`.
 
 **Discovery** (offline, no calls): [Fodda Fit Discovery](use-case-skills/fodda-fit-discovery/SKILL.md) - where Fodda fits a codebase. Free.
 
@@ -136,7 +138,7 @@ openclaw mcp doctor fodda --probe
   `https://www.fodda.ai/openapi.public.json`, and the A2A card (`https://api.fodda.ai/.well-known/agent.json`).
 
 **Payment:** use a Fodda account API key (`FODDA_API_KEY` — Base Free Plan includes 100 API
-calls/month with a 50 calls/day burst cap; standard rate 50¢/call or \$50/month at
+calls/month with a 50 calls/day burst cap; see current rates at
 `https://www.fodda.ai/pricing`), or pay per-call on cold `402` challenges via **x402 Base USDC**
 (5¢/unit), Google AP2 mandates, or Stripe agent credit bundles
 (`https://app.fodda.ai/api/account/checkout/agent-session`). The **Commission Expert

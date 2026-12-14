@@ -38,7 +38,7 @@ named - "Piers Fawkes's Retail Agent says…", never "Fodda says."
    blend multiple experts into an anonymous voice.
 
 ## Budget
-≈ **5 calls / $2.50 per consult turn**; a referral hop is another consult. Multi-turn consults
+Billed per consult turn (see `https://www.fodda.ai/pricing` and read the exact price from each `402`); a referral hop is another consult. Multi-turn consults
 add up - the agent SHOULD cap turns (default 2-3) unless the requester asks to go deeper, and
 surface running cost.
 
