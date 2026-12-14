@@ -54,7 +54,7 @@ Also flagged: several skills derive their figures as calls x $0.50. Airtable set
 
 ### Open for Piers
 - Price audit resolved (2026-12-13, per Piers): Airtable `Offerings` is the source of truth; removed all dollar estimates from the skills and README catalog (now pointing to `https://www.fodda.ai/pricing` and live `402` responses); removed `$50/month` from `README.md` and `references/fodda-api.md`; kept `5¢/unit` (x402) as confirmed; `consult_human_agent` confirmed absent from Airtable `Offerings` (84 records checked; closest rows `consult_analyst`/`expert_agent`/`expert_graph_read` at `15`) — decision: align `consult_human_agent` to `consult_analyst` (`$15`).
-- ClawHub: gate not met locally (`clawhub` CLI not installed); republish changed skills after PR #1 merges from an environment with ClawHub publish access.
+- ClawHub republished (2026-12-13, as `@piers-fawkes`, pending security scans): `fodda-brand-intelligence@1.0.0`, `fodda-market-intelligence@1.0.0`, `fodda-start@1.0.0`, `fodda-expert-consultation@1.0.1`, `fodda-market-signal-monitor@1.0.1`.
 - Website agent hand-off: `Fodda Website/public/llms.txt` (lines 112-122) still lists the old folder slugs and "10 cited-deliverable skills"; update to the 14 normalized `use-case-skills/fodda-*` paths after merge.
 - App agent hand-off: `https://app.fodda.ai/skills/deep-research.md` (referenced in `fodda-deep-research/SKILL.md`) uses the old slug; confirm redirect or update route.
 - QM git import: no local `agent-skills` import script found in `Fodda/functions` or `Fodda/scripts`; confirm in QM's git-import config that it targets `use-case-skills/` only and does not ingest both `use-case-skills/` and `skills/`.
