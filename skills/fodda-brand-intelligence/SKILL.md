@@ -4,11 +4,32 @@ name: fodda-brand-intelligence
 offering_key: skill.brand_intelligence
 title: Fodda Brand Intelligence
 description: Pull a complete Brand Intelligence Profile for one brand in a single call - trend footprint, ranked co-occurring brands, cross-graph presence, evidence timeline, and lifecycle - from Fodda's expert graphs. Use for a fast, cited read on how one brand shows up across the intelligence.
-version: 1.0.0
+version: 1.1.0
 compliance: RFC-2119
 owner: Fodda / PSFK
 created: 2026-08-02
-updated: 2026-08-02
+updated: 2026-12-13
+author: fodda-ai
+license: MIT
+tags: [brand-intelligence, competitive-intelligence, brand-research, earnings-intelligence, market-research]
+metadata:
+  author: Fodda
+  category: market-intelligence
+  harnesses:
+    - hermes-agent
+    - openclaw
+    - claude
+    - agentskills.io
+  requires_tools:
+    - brand_tracker
+    - get_evidence
+    - search_insights
+    - search_statistics
+  openclaw:
+    requires:
+      env:
+        - FODDA_API_KEY
+    primaryEnv: FODDA_API_KEY
 ---
 
 # Fodda Brand Intelligence
@@ -19,9 +40,11 @@ Shared transport, auth, pricing, and Non-Negotiables: **`references/fodda-api.md
 ## When to run (trigger)
 Run when the requester wants the picture for **one named brand** - how it shows up across the
 graphs, which trends it rides, who it co-occurs with. The brand MUST be in a Fodda domain.
+Also use it for an executive brand dossier, competitive positioning read, or strategic audit of a
+named consumer, retail, beauty, food and beverage, fashion, sport, media, or travel brand.
 
 > **This vs Competitive Landscape Brief:** use *this* for a **single brand's** profile (one
-> call, ~$10). For the **shape of a whole category / several players** with a research
+> call). For the **shape of a whole category / several players** with a research
 > narrative, use `fodda-competitive-landscape-brief` (composed, pricier). Agents/users may
 > reach for either - pick by whether the subject is one brand or a field.
 
@@ -33,13 +56,21 @@ skill's job is to fire it correctly, pay, and **present the structured profile a
 cited brief** - not to re-assemble it from parts.
 
 ## How to build it (composition)
-One call - no composition needed:
-1. `POST /v1/brand-intelligence/{brand}` (`brand_tracker`). That's the deliverable.
-2. Optionally `get_evidence` on the 2-3 load-bearing trends if the requester wants the
-   source detail expanded.
+1. Call `brand_tracker` for the brand (`POST /v1/brand-intelligence/{brand}`). That's the deliverable.
+2. Optionally, if the requester wants more depth on the category: `search_insights` for
+   qualitative expert findings and `search_statistics` for the figures behind the top trends.
+3. For the 1-3 sharpest claims in the draft, `search_statistics` + `get_evidence` ground them
+   against curated graphs. Use this only when the requester asks for verified claims.
 
 ## Budget
-≈ **20 calls ≈ $10** (the Brand Intelligence offering). Read the exact price from the `402`.
+Billed under the Brand Intelligence offering (see `https://www.fodda.ai/pricing`). Read the exact price from the `402`.
+
+## Guardrails & attribution
+- Attribute every finding to the **named expert or publisher graph** in the tool output
+  (e.g. *"PSFK's Retail graph shows..."*), never *"the Fodda graph."*
+- If the brand has minimal footprint in Fodda's graphs, say so plainly rather than padding.
+- On HTTP `402`, `403`, or `429`, stop cleanly without retrying and relay
+  `human_bridge.message_for_user` plus `https://www.fodda.ai/pricing`.
 
 ## Definition of done
 - Profile returned with a ranked set of co-occurring brands and `sources_cited > 0`.

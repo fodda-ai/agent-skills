@@ -11,14 +11,14 @@ Base URL: `https://api.fodda.ai` (override `FODDA_API_URL`). Agent docs: `https:
   `https://mcp.fodda.ai/mcp` (OAuth 2.1; discovery card `https://www.fodda.ai/.well-known/mcp.json`)
   and call the **tools** by name (`deep_research_topic`, `brand_tracker`,
   `get_earnings_intelligence`, `consult_human_agent`, `consult_analyst`, `search_graph`,
-  `generate_comms_plan`, `verify_claim`, `get_capabilities`, …).
+  `generate_comms_plan`, `get_evidence`, `get_capabilities`, …).
 - **Shell/sandbox agent** (QM, Claude Code, Codex): QM seals external MCP, so call the
   **REST** endpoints below with `curl` via the shared helper `references/fodda_call.sh`.
 
 The Use Case Skills describe *composition and methodology*; this file is the only place that
 names endpoints, so a skill works over either transport.
 
-## Auth & pricing (published rate: $0.50/call or $50/mo)
+## Auth & pricing (see `https://www.fodda.ai/pricing`)
 
 One of, per request:
 - `X-API-Key: <key>` or `Authorization: Bearer <key>` - **Account API key** (`FODDA_API_KEY`;
@@ -44,7 +44,7 @@ print, log, or embed a credential in output, a report, or a webhook.
 | Adjacent trends | `GET /v1/graphs/{graph_id}/adjacent` | `discover_adjacent_trends` | Per-call |
 | Earnings | `/v1/earnings/company/{ticker}`, `…/qa`, `…/deflections`, `/v1/earnings/divergence`, `/v1/earnings/compare` | `get_earnings_intelligence`, `get_earnings_divergence`, `get_company_earnings` | Per-call |
 | Human Agents & Analysts | `/v1/human-agents/*`, `/v1/analysts`, `POST /v1/analysts/consult`, `/v1/analysts/{id}/deliver` | `find_expert`, `consult_human_agent`, `list_analysts`, `consult_analyst` | Per turn |
-| Claim Verification | `POST /v1/verify/claim` | `verify_claim`, `verify_market_claim` | Per-call |
+| Claim Verification | `POST /v1/verify/claim` | none: the MCP claim tools were retired; use `search_statistics` + `get_evidence` | Per-call |
 | Capability Discovery | `GET /v1/capabilities`, `GET /v1/capabilities/recon` | `get_capabilities` | Free |
 | Evidence / node | `GET /v1/graphs/{graph_id}/nodes/{node_id}` | `get_evidence`, `get_node`, `get_neighbors` | Bundled |
 | Supplemental data | `POST /v1/supplemental/context` | `get_supplemental_context` | Bundled |

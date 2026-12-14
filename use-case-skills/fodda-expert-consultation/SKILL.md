@@ -14,8 +14,10 @@ metadata:
     - claude
     - agentskills.io
   requires_tools:
-    - fodda_discover
-    - fodda_consult_expert
+    - find_expert
+    - list_analysts
+    - consult_human_agent
+    - consult_analyst
   openclaw:
     requires:
       env:
@@ -34,10 +36,10 @@ Match a user's strategic question to the right specialist in Fodda's roster—ke
 ## Routing Rules (Strict)
 
 1. **Discover matching specialists (unbilled):**
-   - Call `fodda_discover(mode="experts")` and/or `fodda_consult_expert(type="find", query="<topic or strategic challenge>")`.
+   - Call `find_expert(query="<topic or strategic challenge>")` and/or `list_analysts`.
 2. **Route by specialist status and type:**
-   - **Active living Human Agent:** Call `fodda_consult_expert(type="human_agent", analyst_id="<id>", query="<focused strategic question>")`.
-   - **Classic Agent or Synthetic Analyst (historical or role persona):** Call `fodda_consult_expert(type="analyst", analyst_id="<id>", query="<focused strategic question>")`.
+   - **Active living Human Agent:** Call `consult_human_agent(analyst_id="<id>", query="<focused strategic question>")`.
+   - **Classic Agent or Synthetic Analyst (historical or role persona):** Call `consult_analyst(analyst_id="<id>", query="<focused strategic question>")`.
    - **`on_request` living expert:** Do **not** mislabel them as a Synthetic Analyst and do **not** simulate their voice. Inform the user that this practitioner is available for human introduction on request.
 
 ## Mandatory Attribution & Editorial Rules for Living Human Agents
