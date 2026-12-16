@@ -2,6 +2,25 @@
 
 All notable changes to `fodda-ai/agent-skills` are documented in this file.
 
+## [Unreleased] - 2026-12-15
+
+### Changed
+- **Zero-key first call, `402 human_bridge` pass-through & OpenClaw UA tagging (`references/fodda_call.sh`):**
+  - Added `-A "fodda-openclaw-skill/1.0"` to every `curl` invocation so `api.fodda.ai` (`botTelemetry.ts`) attributes OpenClaw shell traffic to `OpenClaw`.
+  - Removed the local `exit 2` wall when `FODDA_API_KEY` and `FODDA_PAYMENT_SIG` are unset so free discovery endpoints (`GET /v1/capabilities`, `GET /v1/human-agents`, `GET /v1/catalog.okf`) return `HTTP 200` immediately and paid endpoints hit `api.fodda.ai`'s live `HTTP 402` challenge.
+  - Updated the `402)` handler to emit both `.human_bridge` and `.payment_rails` to stderr (exiting `3`) so agents surface the 1-click signup link alongside x402 Base USDC / AP2 / credit-bundle rails without retrying.
+- **Removed upfront `FODDA_API_KEY` OpenClaw gating (`use-case-skills/*/SKILL.md` + `skills/` mirror):**
+  - Removed `metadata.openclaw.requires.env: [FODDA_API_KEY]` (retaining `primaryEnv: FODDA_API_KEY`) and added a **Zero-Key First Call** note across `fodda-market-intelligence` (`1.0.1`), `fodda-market-signal-monitor` (`1.0.3`), `fodda-brand-intelligence` (`1.1.1`), `fodda-expert-consultation` (`1.0.3`), and `fodda-start` (`1.0.1`).
+  - Re-synced the `skills/` mirror via `node scripts/sync-skills-mirror.mjs`.
+
+### Verified
+- `env -u FODDA_API_KEY -u FODDA_PAYMENT_SIG bash references/fodda_call.sh GET /v1/capabilities` → `HTTP 200` (`ok: true`, `version: "v1.2"`, exit `0`); local HTTP echo verified `User-Agent: fodda-openclaw-skill/1.0` with no `X-API-Key`.
+- `env -u FODDA_API_KEY -u FODDA_PAYMENT_SIG bash references/fodda_call.sh POST /v1/search/domain '{"query":"coffee"}'` → `HTTP 402` (exit `3`), printing both `human_bridge` (`signup_url`, `claude_connector_url`, `pricing_url`) and `payment_rails` (`x402`, `ap2_mandate`, `agent_credit_bundle`).
+- `node scripts/sync-skills-mirror.mjs --check` → `OK: skills/ mirrors use-case-skills/ (15 files)`.
+- `node scripts/check-tool-names.mjs "/Users/piersfawkes/Documents/Fodda MCP/tools-manifest.json" .` → `OK: every tool named in the skills exists in the manifest` (54 tools, 15 files, 143 references checked).
+- YAML frontmatter validation passed for all 14 skills with zero `metadata.openclaw.requires` blocks and zero forbidden pricing/token strings.
+- ClawHub republished (pending security scans) under both `@fodda-ai` (`fodda-market-intelligence@1.0.1`, `fodda-market-signal-monitor@1.0.3`, `fodda-brand-intelligence@1.1.1`, `fodda-expert-consultation@1.0.3`) and `@piers-fawkes` (all 4 plus `fodda-start@1.0.1`).
+
 ## [Unreleased] - 2026-12-13
 
 ### Added

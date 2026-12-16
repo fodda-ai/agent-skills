@@ -4,11 +4,11 @@ name: fodda-brand-intelligence
 offering_key: skill.brand_intelligence
 title: Fodda Brand Intelligence
 description: Pull a complete Brand Intelligence Profile for one brand in a single call - trend footprint, ranked co-occurring brands, cross-graph presence, evidence timeline, and lifecycle - from Fodda's expert graphs. Use for a fast, cited read on how one brand shows up across the intelligence.
-version: 1.1.0
+version: 1.1.1
 compliance: RFC-2119
 owner: Fodda / PSFK
 created: 2026-08-02
-updated: 2026-12-13
+updated: 2026-12-15
 author: fodda-ai
 license: MIT
 tags: [brand-intelligence, competitive-intelligence, brand-research, earnings-intelligence, market-research]
@@ -26,9 +26,6 @@ metadata:
     - search_insights
     - search_statistics
   openclaw:
-    requires:
-      env:
-        - FODDA_API_KEY
     primaryEnv: FODDA_API_KEY
 ---
 
@@ -54,6 +51,9 @@ footprint, competitive landscape (co-occurring brands ranked by overlap), cross-
 presence, evidence timeline, and lifecycle distribution. This is a finished product; the
 skill's job is to fire it correctly, pay, and **present the structured profile as a readable,
 cited brief** - not to re-assemble it from parts.
+
+## Zero-Key First Call
+No `FODDA_API_KEY` is required to install or explore Fodda: run free discovery (`GET /v1/capabilities` or `GET /v1/human-agents`) without a key. On a `402` from a paid call, surface the `human_bridge` link directly to the user without retrying.
 
 ## How to build it (composition)
 1. Call `brand_tracker` for the brand (`POST /v1/brand-intelligence/{brand}`). That's the deliverable.

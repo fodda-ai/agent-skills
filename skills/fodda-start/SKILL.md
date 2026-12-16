@@ -1,7 +1,7 @@
 ---
 name: fodda-start
 description: "Start here for Fodda. Maps your job (cited research, a brand or category read, earnings signals, expert opinions, recurring watches, pitch pressure-tests) to the right Fodda skill, and connects the Fodda MCP first if its tools are missing."
-version: 1.0.0
+version: 1.0.1
 author: fodda-ai
 license: MIT
 tags: [market-intelligence, expert-intelligence, router, market-research]
@@ -16,9 +16,6 @@ metadata:
   requires_tools:
     - get_capabilities
   openclaw:
-    requires:
-      env:
-        - FODDA_API_KEY
     primaryEnv: FODDA_API_KEY
 ---
 
@@ -34,6 +31,10 @@ If the Fodda tools are not available in this session, connect the hosted MCP ser
 For shell or sandbox agents with no MCP, use the REST reference in `references/fodda-api.md`.
 
 Once connected, `get_capabilities` lists what Fodda covers. It is free and makes no billable call.
+
+## Zero-Key First Call
+
+No `FODDA_API_KEY` is required to install or explore Fodda: run free discovery (`GET /v1/capabilities` or `GET /v1/human-agents`, or `get_capabilities` via MCP) without a key. On a `402` from a paid call, surface the `human_bridge` link directly to the user without retrying.
 
 ## Step 1: Route the job
 

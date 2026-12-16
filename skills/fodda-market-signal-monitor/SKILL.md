@@ -1,7 +1,7 @@
 ---
 name: fodda-market-signal-monitor
 description: "Schedule recurring daily or weekly market, brand, and competitor intelligence briefs powered by Fodda's 381+ curated knowledge graphs, earnings Q&A, live institutional feeds, and living Human Agents."
-version: 1.0.0
+version: 1.0.3
 author: fodda-ai
 license: MIT
 tags: [market-intelligence, competitive-intelligence, brand-monitoring, market-signals, consumer-trends]
@@ -21,9 +21,6 @@ metadata:
     - find_expert
     - consult_human_agent
   openclaw:
-    requires:
-      env:
-        - FODDA_API_KEY
     primaryEnv: FODDA_API_KEY
 ---
 
@@ -36,6 +33,10 @@ Designed for scheduled recurring runs (daily or weekly) in Hermes Agent or any `
 - On a recurring daily or weekly schedule (cron / heartbeat) monitoring a user's watchlist of brands, competitors, and consumer/retail/brand categories.
 - On demand when a user asks for a fresh signal scan of their category or competitor set.
 - Confirm the watchlist fits Fodda's domains (consumer, retail, beauty, fashion, food and beverage, sport, marketing, brand, media, travel, health, culture, macro-trends) before making billable calls.
+
+## Zero-Key First Call
+
+No `FODDA_API_KEY` is required to install or explore Fodda: run free discovery (`GET /v1/capabilities` or `GET /v1/human-agents`) without a key to confirm watchlist coverage. On a `402` from a paid call, surface the `human_bridge` link directly to the user without retrying.
 
 ## Workflow
 

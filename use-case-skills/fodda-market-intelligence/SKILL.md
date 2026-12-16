@@ -1,7 +1,7 @@
 ---
 name: fodda-market-intelligence
 description: "Expert-curated market, consumer and competitive intelligence for AI agents, with cited evidence across brands, trends, earnings and institutional data."
-version: 1.0.0
+version: 1.0.1
 author: fodda-ai
 homepage: https://www.fodda.ai
 license: MIT
@@ -28,9 +28,6 @@ metadata:
     - consult_human_agent
     - consult_analyst
   openclaw:
-    requires:
-      env:
-        - FODDA_API_KEY
     primaryEnv: FODDA_API_KEY
 ---
 
@@ -56,6 +53,10 @@ Typical requests include:
 - *"What has management said about this issue in recent earnings calls?"*
 - *"Give me cited statistics supporting this consumer trend."*
 - *"What are industry experts saying about this shift?"*
+
+## Zero-Key First Call
+
+No `FODDA_API_KEY` is required to install or explore Fodda: run free discovery (`GET /v1/capabilities` or `GET /v1/human-agents`, or `get_capabilities` via MCP) without a key. On a `402` from a paid call, surface the `human_bridge` link directly to the user without retrying.
 
 ## Routing Workflow
 

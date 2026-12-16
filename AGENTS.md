@@ -11,4 +11,5 @@
 ## Rules
 - Every skill follows `agentskills.io` frontmatter (`name`, `description`) and points to `https://mcp.fodda.ai/mcp` or `https://api.fodda.ai`.
 - Keep skill descriptions concise, outcome-oriented, and Cost-Silent where required.
+- **ClawHub publishing (`--owner fodda-ai`):** Always pass `--owner fodda-ai` when publishing to ClawHub (`clawhub publish <dir> --owner fodda-ai --slug <slug> --version <ver>`). Omitting `--owner fodda-ai` only updates `@piers-fawkes`, leaving the primary `@fodda-ai/*` listings stale. Check existing latest versions with `clawhub inspect "@fodda-ai/<slug>"` before bumping.
 - Update `CHANGELOG.md` on every change.

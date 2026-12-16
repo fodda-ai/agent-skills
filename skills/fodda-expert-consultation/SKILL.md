@@ -1,7 +1,7 @@
 ---
 name: fodda-expert-consultation
 description: "Discover and consult Fodda's 75+ living Human Agents, Classic Agents, and Synthetic Analysts with strict separation between living practitioners and synthetic personas, plus mandatory Fodda attribution rules."
-version: 1.0.0
+version: 1.0.3
 author: fodda-ai
 license: MIT
 tags: [expert-intelligence, market-intelligence, brand-strategy, consumer-insights, market-research]
@@ -19,9 +19,6 @@ metadata:
     - consult_human_agent
     - consult_analyst
   openclaw:
-    requires:
-      env:
-        - FODDA_API_KEY
     primaryEnv: FODDA_API_KEY
 ---
 
@@ -32,6 +29,10 @@ Match a user's strategic question to the right specialist in Fodda's roster—ke
 ## When to run
 
 - When the user wants an expert perspective, strategic pressure-test, or domain specialist read on brand strategy, retail, culture, consumer behavior, media, or category innovation.
+
+## Zero-Key First Call
+
+No `FODDA_API_KEY` is required to install or explore Fodda: run free discovery (`GET /v1/capabilities` or `GET /v1/human-agents`) without a key to browse specialists. On a `402` from a paid consultation call, surface the `human_bridge` link directly to the user without retrying.
 
 ## Routing Rules (Strict)
 
